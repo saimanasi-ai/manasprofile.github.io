@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madupalli Sai Manas | Supply Chain & Logistics | MBA</title>
+<meta name="description" content="Portfolio of Madupalli Sai Manas, MBA candidate specializing in Supply Chain and Logistics Management, with a background in corporate law, compliance, contracts, risk analysis and AI prompt engineering.">
+<meta property="og:title" content="Madupalli Sai Manas | Supply Chain & Logistics">
+<meta property="og:description" content="MBA Candidate specializing in Supply Chain & Logistics Management, combining a business and legal foundation with compliance, risk and AI capability.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230B0E11%22/><text x=%2250%22 y=%2266%22 font-size=%2255%22 fill=%22%2322D3EE%22 text-anchor=%22middle%22 font-family=%22Arial%22>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --bg:#0A0D10; --bg-elev:#10141a; --line:#1d242c;
+  --cyan:#22D3EE; --cyan-dim:#1596ad; --white:#F5F7FA;
+  --grey:#8895A3; --grey-dim:#5b6672; --amber:#E8B458;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none;}
+@media (max-width:900px){ body{cursor:auto;} }
+::selection{background:var(--cyan);color:#0A0D10;}
+.font-display{font-family:'Space Grotesk',sans-serif;}
+.font-mono{font-family:'JetBrains Mono',monospace;}
+
+/* CURSOR */
+.cursor{position:fixed;top:0;left:0;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--cyan);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:difference;display:flex;align-items:center;justify-content:center;}
+.cursor-dot{position:fixed;top:0;left:0;width:4px;height:4px;border-radius:50%;background:var(--cyan);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cursor.grow{width:54px;height:54px;background:rgba(34,211,238,.15);}
+.cursor-label{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#0A0D10;opacity:0;white-space:nowrap;font-weight:600;}
+.cursor.grow .cursor-label{opacity:1;}
+@media (max-width:900px){ .cursor,.cursor-dot{display:none;} }
+
+/* LOADER */
+.loader{position:fixed;inset:0;background:#0A0D10;z-index:5000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .6s,visibility .6s;}
+.loader.hide{opacity:0;visibility:hidden;}
+.loader-name{font-family:'Space Grotesk';font-weight:700;font-size:clamp(20px,4vw,32px);opacity:0;}
+.loader-tags{display:flex;gap:14px;font-family:'JetBrains Mono';font-size:11px;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;opacity:0;}
+.loader-bar{width:160px;height:1px;background:var(--line);position:relative;overflow:hidden;margin-top:2px;}
+.loader-bar::after{content:'';position:absolute;top:0;left:0;height:100%;width:0%;background:var(--cyan);animation:loadfill 1.3s ease forwards;}
+@keyframes loadfill{to{width:100%;}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px;}
+@media (max-width:700px){ .wrap{padding:0 22px;} }
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--cyan);display:inline-block;}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;}
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--amber));z-index:1000;width:0%;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;transition:background .4s,padding .4s,border-color .4s;border-bottom:1px solid transparent;}
+nav.scrolled{background:rgba(10,13,16,.85);backdrop-filter:blur(14px);padding:14px 40px;border-color:var(--line);}
+@media (max-width:700px){ nav,nav.scrolled{padding:16px 20px;} }
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;letter-spacing:.02em;}
+@media (max-width:700px){ .logo{font-size:12px;} }
+.logo span{color:var(--cyan);}
+.nav-links{display:flex;gap:30px;list-style:none;}
+.nav-links a{color:var(--grey);text-decoration:none;font-size:13.5px;letter-spacing:.03em;transition:color .25s;position:relative;}
+.nav-links a:hover{color:var(--white);}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1px;background:var(--cyan);transition:width .3s;}
+.nav-links a:hover::after{width:100%;}
+@media (max-width:900px){ .nav-links{display:none;} }
+.mobile-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1200;}
+.mobile-toggle span{width:22px;height:1.5px;background:var(--white);}
+@media (max-width:900px){ .mobile-toggle{display:flex;} }
+.mobile-menu{position:fixed;inset:0;background:#0A0D10;z-index:1100;display:none;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;padding:40px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:var(--white);font-family:'Space Grotesk';font-size:26px;text-decoration:none;}
+
+/* BUTTONS */
+.btn{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:14px 26px;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all .3s;border:1px solid transparent;}
+.btn-solid{background:var(--cyan);color:#06090b;}
+.btn-solid:hover{background:#fff;}
+.btn-ghost{border-color:var(--line);color:var(--white);}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;display:inline-block;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.5);}70%{box-shadow:0 0 0 8px rgba(74,222,128,0);}100%{box-shadow:0 0 0 0 rgba(74,222,128,0);}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:110px;overflow:hidden;}
+#hero-canvas{position:absolute;inset:0;z-index:0;opacity:.85;}
+.hero-content{position:relative;z-index:2;}
+.hero-tag{display:flex;gap:12px;align-items:center;font-family:'JetBrains Mono';font-size:12px;color:var(--grey);margin-bottom:24px;letter-spacing:.05em;}
+.hero-tag b{color:var(--white);font-weight:500;}
+.hero-name{font-size:clamp(30px,5vw,52px);color:var(--grey);letter-spacing:.02em;margin-bottom:10px;}
+.hero h1{font-size:clamp(38px,7vw,84px);line-height:1;letter-spacing:-0.02em;}
+.hero h1 .line{overflow:hidden;display:inline-block;}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);}
+.hero-sub-line{font-family:'JetBrains Mono',monospace;font-size:clamp(13px,2vw,17px);color:var(--cyan);letter-spacing:.12em;margin:20px 0 26px;text-transform:uppercase;}
+.hero p.desc{max-width:580px;color:var(--grey);font-size:16px;line-height:1.7;margin-bottom:36px;}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:50px;}
+.hero-meta{display:flex;gap:40px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line);}
+.hero-meta div{font-family:'JetBrains Mono';font-size:11.5px;color:var(--grey-dim);text-transform:uppercase;letter-spacing:.08em;}
+.hero-meta div b{display:block;color:var(--white);font-family:'Inter';text-transform:none;font-size:14px;margin-top:6px;letter-spacing:0;}
+.scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--grey-dim);font-family:'JetBrains Mono';font-size:10px;letter-spacing:.2em;text-transform:uppercase;}
+.scroll-cue .line-anim{width:1px;height:32px;background:var(--line);position:relative;overflow:hidden;}
+.scroll-cue .line-anim::after{content:'';position:absolute;top:-32px;left:0;width:100%;height:100%;background:var(--cyan);animation:scrolldown 1.8s infinite;}
+@keyframes scrolldown{0%{top:-32px;}100%{top:32px;}}
+
+.section{padding:130px 0;}
+@media (max-width:700px){ .section{padding:80px 0;} }
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;gap:40px;flex-wrap:wrap;}
+.section-head h2{font-size:clamp(30px,5vw,50px);}
+.section-head p{color:var(--grey);max-width:340px;font-size:14.5px;line-height:1.6;}
+.reveal{opacity:0;transform:translateY(36px);}
+
+/* ABOUT / STORY */
+.story-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center;}
+@media (max-width:900px){ .story-grid{grid-template-columns:1fr;gap:44px;} }
+.story-grid p{color:var(--grey);font-size:17px;line-height:1.9;}
+.flow-track{display:flex;align-items:center;justify-content:flex-start;gap:0;overflow-x:auto;padding:10px 0;}
+.flow-step{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:130px;}
+.flow-circle{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:600;font-size:11px;color:var(--grey);transition:all .4s;background:var(--bg-elev);}
+.flow-step.on .flow-circle{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 26px rgba(34,211,238,.25);}
+.flow-label{font-family:'JetBrains Mono';font-size:10.5px;color:var(--grey-dim);text-transform:uppercase;letter-spacing:.08em;}
+.flow-connector{width:44px;height:1px;background:var(--line);position:relative;overflow:hidden;flex-shrink:0;}
+.flow-connector::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--cyan);animation:flowmove 2.5s linear infinite;}
+@keyframes flowmove{0%{left:-100%;}100%{left:100%;}}
+
+/* DNA */
+.dna{position:relative;height:400px;border:1px solid var(--line);border-radius:6px;background:radial-gradient(circle at 50% 50%,rgba(34,211,238,.06),transparent 70%);}
+.dna-node{position:absolute;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);border-radius:30px;background:var(--bg-elev);color:var(--grey);transition:all .3s;cursor:pointer;white-space:nowrap;}
+.dna-node:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(34,211,238,.08);}
+.dna-core{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:var(--cyan);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;font-size:10px;color:#06090b;text-align:center;box-shadow:0 0 60px rgba(34,211,238,.35);}
+
+/* JOURNEY ROUTE + DETAIL */
+.journey-grid{display:grid;grid-template-columns:300px 1fr;gap:36px;margin-top:36px;align-items:start;}
+@media (max-width:900px){ .journey-grid{grid-template-columns:1fr;gap:26px;} }
+.journey-route{position:relative;border:1px solid var(--line);border-radius:8px;padding:8px 0;background:var(--bg-elev);}
+.journey-route::before{content:'';position:absolute;left:29px;top:34px;bottom:34px;width:1px;background:var(--line);}
+@media (max-width:900px){ .journey-route::before{left:29px;} }
+.journey-stop{position:relative;padding:20px 26px 20px 60px;cursor:pointer;transition:background .25s;}
+.journey-stop:hover{background:rgba(34,211,238,.05);}
+.journey-stop.active{background:rgba(34,211,238,.08);}
+.journey-marker{position:absolute;left:22px;top:24px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--grey-dim);z-index:2;transition:all .3s;}
+.journey-stop.active .journey-marker,.journey-stop:hover .journey-marker{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.7);}
+.journey-stop.pro .journey-marker{border-color:var(--amber);}
+.journey-stop.pro.active .journey-marker,.journey-stop.pro:hover .journey-marker{background:var(--amber);border-color:var(--amber);box-shadow:0 0 14px rgba(232,180,88,.7);}
+.journey-year{font-family:'JetBrains Mono';font-size:11px;color:var(--cyan);letter-spacing:.08em;}
+.journey-stop.pro .journey-year{color:var(--amber);}
+.journey-loc{font-family:'JetBrains Mono';font-size:10px;color:var(--grey-dim);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;}
+.journey-co{font-family:'Space Grotesk';font-size:15.5px;margin-top:5px;color:var(--grey);}
+.journey-stop.active .journey-co{color:var(--white);}
+.journey-role-mini{font-size:11.5px;color:var(--grey-dim);margin-top:3px;}
+.journey-badge-mini{display:inline-block;margin-top:8px;font-family:'JetBrains Mono';font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(232,180,88,.4);border-radius:20px;padding:3px 9px;}
+
+.journey-detail{border:1px solid var(--line);border-radius:8px;padding:40px;min-height:420px;transition:border-color .3s;}
+.journey-detail.pro{border-color:rgba(232,180,88,.5);background:linear-gradient(135deg,rgba(232,180,88,.06),transparent 60%);}
+.journey-detail.dna{border-color:var(--cyan-dim);background:linear-gradient(135deg,rgba(34,211,238,.06),transparent 60%);}
+.jd-badge{display:inline-block;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:20px;margin-bottom:18px;background:rgba(34,211,238,.12);color:var(--cyan);}
+.jd-badge.amber{background:rgba(232,180,88,.15);color:var(--amber);}
+.jd-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px;}
+.jd-top h3{font-family:'Space Grotesk';font-size:25px;}
+.jd-role{color:var(--cyan);font-family:'JetBrains Mono';font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-top:6px;}
+.journey-detail.pro .jd-role{color:var(--amber);}
+.jd-meta{font-family:'JetBrains Mono';font-size:11.5px;color:var(--grey-dim);text-align:right;text-transform:uppercase;letter-spacing:.05em;line-height:1.6;}
+.jd-section-label{font-family:'JetBrains Mono';font-size:10.5px;color:var(--grey-dim);text-transform:uppercase;letter-spacing:.1em;margin:22px 0 12px;}
+.jd-section-label:first-of-type{margin-top:0;}
+.jd-resp{color:var(--grey);font-size:14px;line-height:1.9;padding-left:18px;}
+.jd-resp li{opacity:0;transform:translateX(-8px);animation:jdIn .4s ease forwards;}
+@keyframes jdIn{to{opacity:1;transform:translateX(0);}}
+.jd-built{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);color:var(--grey);font-size:13.5px;line-height:1.7;}
+.jd-built b{color:var(--white);font-family:'Space Grotesk';display:block;margin-bottom:4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;}
+
+/* EXPERIENCE */
+.exp-subhead{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-dim);margin:60px 0 26px;padding-top:40px;border-top:1px solid var(--line);}
+.exp-subhead:first-of-type{margin-top:0;padding-top:0;border-top:none;}
+.pro-card{border:1px solid var(--cyan-dim);border-radius:8px;padding:38px;background:linear-gradient(135deg,rgba(34,211,238,.06),transparent 60%);}
+.pro-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:18px;}
+.pro-top h3{font-size:23px;}
+.pro-role{color:var(--cyan);font-family:'JetBrains Mono';font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-top:6px;}
+.pro-meta{font-family:'JetBrains Mono';font-size:11.5px;color:var(--grey-dim);text-align:right;text-transform:uppercase;letter-spacing:.05em;}
+.pro-card ul{color:var(--grey);font-size:14.5px;line-height:1.9;padding-left:18px;margin:20px 0;}
+.pro-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0;font-family:'JetBrains Mono';font-size:11.5px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em;}
+.pro-flow span.arrow{color:var(--cyan-dim);}
+.pro-note{color:var(--grey-dim);font-size:13.5px;line-height:1.8;margin-top:18px;border-top:1px solid var(--line);padding-top:18px;}
+
+.intern-timeline{position:relative;margin-top:10px;}
+.intern-timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:1px;background:var(--line);}
+@media (max-width:700px){ .intern-timeline::before{left:8px;} }
+.t-item{position:relative;padding-left:56px;padding-bottom:50px;cursor:pointer;}
+@media (max-width:700px){ .t-item{padding-left:34px;} }
+.t-item:last-child{padding-bottom:0;}
+.t-dot{position:absolute;left:6px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:2px solid var(--grey-dim);transition:all .3s;}
+@media (max-width:700px){ .t-dot{left:0;} }
+.t-item.active .t-dot,.t-item:hover .t-dot{border-color:var(--cyan);background:var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.6);}
+.t-year{font-family:'JetBrains Mono';color:var(--cyan);font-size:12.5px;letter-spacing:.1em;margin-bottom:6px;}
+.t-title{font-family:'Space Grotesk';font-size:19px;font-weight:600;}
+.t-sub{color:var(--grey);font-size:13.5px;margin-top:4px;}
+.t-detail{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.t-item.active .t-detail{max-height:260px;margin-top:14px;}
+.t-detail ul{color:var(--grey);font-size:13.5px;line-height:1.75;padding-left:18px;margin-bottom:12px;}
+.t-detail .tag-cloud{margin-top:6px;}
+
+.tag-cloud{display:flex;flex-wrap:wrap;gap:9px;}
+.tag{border:1px solid var(--line);padding:8px 15px;border-radius:30px;font-size:12.5px;color:var(--grey);font-family:'Inter';transition:all .25s;}
+.tag:hover{border-color:var(--cyan);color:var(--white);}
+
+/* CAPABILITIES */
+.cap-grid{display:grid;grid-template-columns:250px 1fr;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+@media (max-width:800px){ .cap-grid{grid-template-columns:1fr;} }
+.cap-list{border-right:1px solid var(--line);}
+@media (max-width:800px){ .cap-list{border-right:none;border-bottom:1px solid var(--line);} }
+.cap-row{padding:18px 24px;display:flex;align-items:center;gap:14px;cursor:pointer;border-bottom:1px solid var(--line);transition:background .25s;}
+.cap-row:last-child{border-bottom:none;}
+.cap-row:hover,.cap-row.active{background:rgba(34,211,238,.06);}
+.cap-num{font-family:'JetBrains Mono';font-size:10.5px;color:var(--grey-dim);}
+.cap-row.active .cap-num{color:var(--cyan);}
+.cap-name{font-family:'Space Grotesk';font-size:14px;letter-spacing:.02em;}
+.cap-panel{padding:42px;}
+.cap-panel-title{font-family:'Space Grotesk';font-size:23px;margin-bottom:20px;color:var(--cyan);}
+
+/* EDUCATION + CERTS */
+.edu-cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+@media (max-width:900px){ .edu-cert-grid{grid-template-columns:1fr;gap:50px;} }
+.edu-row{padding:26px 0;border-bottom:1px solid var(--line);}
+.edu-row:first-child{padding-top:0;}
+.edu-row:last-child{border-bottom:none;}
+.edu-year{font-family:'JetBrains Mono';color:var(--cyan);font-size:12.5px;letter-spacing:.06em;margin-bottom:8px;}
+.edu-row h4{font-family:'Space Grotesk';font-size:19px;margin-bottom:6px;}
+.edu-row p{color:var(--grey);font-size:13.5px;line-height:1.7;}
+.edu-row .edu-tag{font-family:'JetBrains Mono';font-size:10.5px;color:var(--grey-dim);text-transform:uppercase;letter-spacing:.06em;margin-top:6px;display:block;}
+.cert-card{border:1px solid var(--cyan-dim);border-radius:8px;padding:28px;background:linear-gradient(135deg,rgba(34,211,238,.07),transparent 60%);margin-bottom:16px;cursor:pointer;transition:transform .3s;}
+.cert-card:hover{transform:translateY(-3px);}
+.cert-card:last-child{margin-bottom:0;}
+.cert-card .cert-badge-row{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.cert-mini-badge{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;color:var(--cyan);font-size:9px;text-align:center;flex-shrink:0;}
+.cert-card h4{font-family:'Space Grotesk';font-size:17px;}
+.cert-card .cert-issuer{color:var(--grey-dim);font-size:12px;font-family:'JetBrains Mono';margin-top:4px;}
+.cert-card p{color:var(--grey);font-size:13px;line-height:1.7;margin-top:10px;}
+.cert-card .cert-cta{color:var(--cyan);font-family:'JetBrains Mono';font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-top:14px;display:inline-block;}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(6,9,11,.9);backdrop-filter:blur(6px);z-index:2000;display:none;align-items:center;justify-content:center;padding:30px;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--bg-elev);border:1px solid var(--cyan-dim);border-radius:8px;max-width:540px;width:100%;padding:46px 38px;text-align:center;position:relative;}
+.modal-close{position:absolute;top:16px;right:18px;color:var(--grey);cursor:pointer;font-size:22px;background:none;border:none;}
+.modal-box .cert-mini-badge{margin:0 auto 20px;width:60px;height:60px;font-size:10px;}
+.modal-box h3{font-size:21px;margin-bottom:6px;}
+.modal-box .modal-sub{color:var(--cyan);font-family:'JetBrains Mono';font-size:11.5px;margin-bottom:18px;}
+.modal-box p{color:var(--grey);font-size:13.5px;line-height:1.75;margin:14px 0 22px;}
+
+/* PROJECTS */
+.proj-filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;}
+.proj-filter{border:1px solid var(--line);padding:9px 17px;border-radius:30px;font-family:'JetBrains Mono';font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);cursor:pointer;transition:all .25s;}
+.proj-filter.active,.proj-filter:hover{border-color:var(--cyan);color:var(--cyan);}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media (max-width:900px){ .proj-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:600px){ .proj-grid{grid-template-columns:1fr;} }
+.proj-card{border:1px dashed var(--line);border-radius:6px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;transition:all .3s;}
+.proj-card:hover{border-color:var(--cyan-dim);border-style:solid;background:var(--bg-elev);}
+.proj-cat{font-family:'JetBrains Mono';font-size:10px;color:var(--cyan);text-transform:uppercase;letter-spacing:.08em;}
+.proj-card h4{font-family:'Space Grotesk';font-size:16px;margin:12px 0 8px;color:var(--grey);}
+.proj-card p{color:var(--grey-dim);font-size:12.5px;line-height:1.6;}
+.proj-plus{font-family:'JetBrains Mono';font-size:22px;color:var(--grey-dim);align-self:flex-end;}
+
+/* LEADERSHIP */
+.lead-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;}
+@media (max-width:800px){ .lead-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:500px){ .lead-grid{grid-template-columns:1fr;} }
+.lead-item{background:var(--bg);padding:28px 24px;transition:background .3s,transform .3s;cursor:pointer;}
+.lead-item:hover{background:var(--bg-elev);transform:translateY(-3px);}
+.lead-item.active{background:rgba(34,211,238,.07);}
+.lead-item.kfc.active,.lead-item.kfc:hover{background:rgba(232,180,88,.08);}
+.lead-icon{width:36px;height:36px;border:1px solid var(--cyan-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--cyan);font-family:'Space Grotesk';font-size:12px;margin-bottom:14px;transition:all .3s;}
+.lead-item.kfc .lead-icon{border-color:rgba(232,180,88,.5);color:var(--amber);}
+.lead-item h4{font-family:'Space Grotesk';font-size:15px;margin-bottom:6px;}
+.lead-item p{color:var(--grey-dim);font-size:12px;}
+.lead-item .lead-cta{font-family:'JetBrains Mono';font-size:10px;color:var(--cyan-dim);text-transform:uppercase;letter-spacing:.06em;margin-top:10px;display:block;}
+.lead-item.kfc .lead-cta{color:rgba(232,180,88,.7);}
+.lead-detail{border:1px solid var(--line);border-radius:8px;padding:34px;margin-top:2px;}
+.lead-detail.kfc{border-color:rgba(232,180,88,.5);background:linear-gradient(135deg,rgba(232,180,88,.07),transparent 60%);}
+.lead-detail.kfc .ld-org{color:var(--amber);}
+.lead-detail .ld-title{font-family:'Space Grotesk';font-size:19px;margin-bottom:4px;}
+.lead-detail .ld-org{font-family:'JetBrains Mono';font-size:11.5px;color:var(--cyan);text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;}
+.lead-detail p{color:var(--grey);font-size:14px;line-height:1.8;margin-bottom:18px;}
+.lead-flow{display:flex;align-items:center;gap:0;overflow-x:auto;padding:8px 0;}
+.lead-flow .flow-step{min-width:120px;}
+.lang-row{display:flex;gap:30px;flex-wrap:wrap;margin-top:40px;padding-top:34px;border-top:1px solid var(--line);}
+.lang-item{font-family:'JetBrains Mono';font-size:12.5px;color:var(--grey);text-transform:uppercase;letter-spacing:.04em;}
+.lang-item b{color:var(--white);font-family:'Inter';font-size:14px;text-transform:none;display:block;margin-bottom:4px;letter-spacing:0;}
+
+/* CONTACT */
+.contact-section{text-align:center;padding-top:130px;padding-bottom:130px;}
+.contact-section h2{font-size:clamp(34px,6.5vw,76px);line-height:1;letter-spacing:-0.02em;}
+.contact-section .desc{color:var(--grey);max-width:460px;margin:24px auto 40px;font-size:15.5px;line-height:1.7;}
+.contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.contact-meta{margin-top:60px;display:flex;justify-content:center;gap:56px;flex-wrap:wrap;font-family:'JetBrains Mono';font-size:11.5px;color:var(--grey-dim);text-transform:uppercase;letter-spacing:.08em;}
+.contact-meta b{display:block;color:var(--white);font-family:'Inter';text-transform:none;margin-top:8px;font-size:14px;letter-spacing:0;}
+
+footer{border-top:1px solid var(--line);padding:44px 0;}
+.footer-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-logo{font-family:'Space Grotesk';font-weight:700;font-size:15px;}
+.footer-logo span{color:var(--cyan);}
+.footer-tag{color:var(--grey-dim);font-size:12px;font-family:'JetBrains Mono';letter-spacing:.05em;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{color:var(--grey);text-decoration:none;font-size:13px;transition:color .25s;}
+.footer-links a:hover{color:var(--cyan);}
+.footer-copy{color:var(--grey-dim);font-size:11.5px;text-align:center;margin-top:26px;font-family:'JetBrains Mono';}
+
+.to-top{position:fixed;bottom:26px;right:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(10,13,16,.7);backdrop-filter:blur(10px);color:var(--cyan);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:800;opacity:0;pointer-events:none;transition:opacity .3s,border-color .3s;}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{border-color:var(--cyan);}
+
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;} }
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-name font-display" id="loaderName">MADUPALLI SAI MANAS</div>
+  <div class="loader-tags" id="loaderTags"><span>Supply Chain</span><span>Logistics</span><span>AI</span></div>
+  <div class="loader-bar"></div>
+</div>
+
+<div class="cursor" id="cursor"><span class="cursor-label" id="cursorLabel"></span></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav id="nav">
+  <div class="logo">MADUPALLI SAI MANAS<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#education" class="btn btn-solid" style="padding:10px 18px;">Download CV</a>
+  </div>
+  <div class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#experience">Experience</a>
+  <a href="#journey">Journey</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+  <a href="#leadership">Leadership</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- 01 HERO -->
+<section class="hero" id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="wrap hero-content">
+    <div class="hero-tag"><span class="status-dot"></span> <b>Open to opportunities</b> — Dubai, UAE</div>
+    <div class="hero-name font-display">MADUPALLI SAI MANAS</div>
+    <h1 class="font-display">
+      <span class="line"><span>Supply Chain</span></span> ×
+      <span class="line"><span>Logistics</span></span> ×
+      <span class="line"><span>Procurement</span></span> ×
+      <span class="line"><span>AI</span></span>
+    </h1>
+    <div class="hero-sub-line">MBA Candidate — Supply Chain &amp; Logistics Management</div>
+    <p class="desc">MBA Candidate specializing in Supply Chain &amp; Logistics Management, with a foundation in business law, corporate compliance, contracts, risk and AI.</p>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn btn-solid">View My Experience</a>
+      <a href="#education" class="btn btn-ghost">Download CV</a>
+      <a href="https://www.linkedin.com/in/sai-manas-madupalli-8697011b" target="_blank" class="btn btn-ghost">LinkedIn</a>
+    </div>
+    <div class="hero-meta">
+      <div>Current<b>MBA — Global Management, Supply Chain &amp; Logistics</b></div>
+      <div>Institute<b>Brookstone Institute of Global Studies</b></div>
+      <div>Background<b>BBA LL.B — IFIM Law School</b></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line-anim"></div>SCROLL</div>
+</section>
+
+<!-- 02 ABOUT / STORY -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="eyebrow">The Story</div>
+    <div class="story-grid">
+      <div class="reveal">
+        <p>My professional foundation began in law, where I developed experience in contracts, documentation, compliance, due diligence and risk analysis. I am now pursuing an MBA in Global Management with a specialization in Supply Chain &amp; Logistics Management, developing my direction toward supply chain, logistics, procurement and operations. My growing capability in AI and prompt engineering adds a technology-focused dimension to this journey.</p>
+        <div class="flow-track" id="flowTrack" style="margin-top:44px;"></div>
+      </div>
+      <div class="dna reveal" id="dnaBox">
+        <div class="dna-core">MADUPALLI<br>SAI MANAS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 EXPERIENCE -->
+<section class="section" id="experience" style="padding-bottom:70px;">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Experience</div>
+        <h2>Professional experience.</h2>
+      </div>
+      <p>Structured, documentation-driven work that built the discipline behind my supply-chain direction.</p>
+    </div>
+    <div class="pro-card reveal">
+      <div class="pro-top">
+        <div><h3>QuisLex Legal Services</h3><div class="pro-role">Legal Analyst — Document Review</div></div>
+        <div class="pro-meta">Hyderabad, India<br>Jul 2025 – Oct 2025</div>
+      </div>
+      <ul>
+        <li>First and second-level review of complex corporate legal documents.</li>
+        <li>Relativity document review.</li>
+        <li>Redaction of sensitive and privileged information.</li>
+        <li>Privilege log management.</li>
+        <li>Case deposition analysis.</li>
+        <li>Operational data identification.</li>
+        <li>Organizational risk management.</li>
+      </ul>
+      <div class="tag-cloud">
+        <span class="tag">Document Review</span><span class="tag">Data Integrity</span><span class="tag">Compliance</span><span class="tag">Risk</span>
+      </div>
+      <div class="pro-note">Professional experience — not an internship, and not supply-chain employment. The transferable capabilities are directly relevant to future supply-chain, procurement and compliance roles.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 INTERNSHIP ROUTE -->
+<section class="section" id="journey" style="padding-top:0;">
+  <div class="wrap">
+    <div class="eyebrow">My Professional Journey</div>
+    <h2 style="margin-bottom:10px;">A professional &amp; academic route.</h2>
+    <p style="color:var(--grey);font-size:14.5px;max-width:560px;margin-bottom:10px;">Not a record of literal travel — click a stop to open the full experience.</p>
+    <div class="journey-grid" id="journeyGrid">
+      <div class="journey-route" id="journeyRoute"></div>
+      <div class="journey-detail" id="journeyDetail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SKILLS / CAPABILITIES -->
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Capabilities</div>
+        <h2>Skills, built from real experience.</h2>
+      </div>
+      <p>Select a category to see what sits inside it.</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-list" id="capList"></div>
+      <div class="cap-panel" id="capPanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 EDUCATION + CERTIFICATIONS -->
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Education &amp; Certifications</div>
+        <h2>The full story, one document.</h2>
+      </div>
+      <p>Download my CV, or view certificate details below.</p>
+    </div>
+    <div class="edu-cert-grid">
+      <div>
+        <div class="edu-row reveal">
+          <div class="edu-year font-mono">2026 — Present</div>
+          <h4>MBA — Global Management</h4>
+          <p>Brookstone Institute of Global Studies, Dubai, UAE</p>
+          <span class="edu-tag">Specialisation: Supply Chain &amp; Logistics Management · Expected June 2027</span>
+        </div>
+        <div class="edu-row reveal">
+          <div class="edu-year font-mono">2025</div>
+          <h4>Bachelor's Degree</h4>
+          <p>IFIM Law School (KSLU), Bangalore, India</p>
+          <span class="edu-tag">Completed June 2025</span>
+        </div>
+        <div style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="#" class="btn btn-solid">View CV</a>
+          <a href="#" class="btn btn-ghost">Download CV</a>
+        </div>
+      </div>
+      <div>
+        <div class="cert-card reveal" id="viewCertBtn">
+          <div class="cert-badge-row">
+            <div class="cert-mini-badge">AI ×<br>PROMPT</div>
+            <div><h4>One Million Prompters</h4><div class="cert-issuer">Certificate of Completion</div></div>
+          </div>
+          <p>Recognizes completion of the One Million Prompters initiative launched by H.H. Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum, Crown Prince of Dubai — developing prompt-engineering capability aligned with the Dubai Universal Blueprint for Artificial Intelligence.</p>
+          <span class="cert-cta font-mono">View Certificate →</span>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-badge-row">
+            <div class="cert-mini-badge">SIP<br>LAB</div>
+            <div><h4>SIP Learning Lab Certificate</h4><div class="cert-issuer">IFIM Law School + Peace First</div></div>
+          </div>
+          <p>Completed March 2022.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 LEADERSHIP -->
+<section class="section" id="leadership">
+  <div class="wrap">
+    <div class="eyebrow">Leadership &amp; Beyond</div>
+    <h2 style="margin-bottom:14px;">Leadership &amp; Beyond.</h2>
+    <p style="color:var(--grey);max-width:520px;font-size:14.5px;line-height:1.7;margin-bottom:44px;">Leadership, teamwork and competitive experiences beyond my academic curriculum.</p>
+
+    <div class="lead-grid" id="leadGrid"></div>
+    <div class="lead-detail" id="leadDetail"></div>
+
+    <div style="margin-top:56px;">
+      <div class="jd-section-label">Transferable Strengths</div>
+      <div class="tag-cloud">
+        <span class="tag">Leadership</span><span class="tag">Team Coordination</span><span class="tag">Operations</span>
+        <span class="tag">Communication</span><span class="tag">Public Speaking</span><span class="tag">Research</span>
+        <span class="tag">Analytical Thinking</span><span class="tag">Teamwork</span>
+      </div>
+      <p style="color:var(--grey-dim);font-size:13px;line-height:1.7;margin-top:18px;max-width:600px;">These experiences complement my current focus on supply chain, logistics, procurement and operations by demonstrating leadership, coordination, communication and analytical thinking.</p>
+    </div>
+
+    <div class="lang-row" id="langRow"></div>
+  </div>
+</section>
+
+<!-- 08 CONTACT -->
+<section class="section contact-section" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Get In Touch</div>
+    <h2 class="font-display">Let's build something that moves.</h2>
+    <p class="desc">Open to opportunities across supply chain, logistics, procurement and business operations.</p>
+    <div class="contact-links">
+      <a href="mailto:manasmadupalli@gmail.com" class="btn btn-solid">Email Me</a>
+      <a href="https://www.linkedin.com/in/sai-manas-madupalli-8697011b" target="_blank" class="btn btn-ghost">Connect on LinkedIn</a>
+      <a href="#education" class="btn btn-ghost">Download CV</a>
+    </div>
+    <div class="contact-meta">
+      <div>Name<b>Madupalli Sai Manas</b></div>
+      <div>Email<b>manasmadupalli@gmail.com</b></div>
+      <div>Location<b>Dubai, UAE</b></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">MADUPALLI SAI MANAS<span>.</span></div>
+        <div class="footer-tag">Supply Chain × Logistics × AI — Dubai, UAE</div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/sai-manas-madupalli-8697011b" target="_blank">LinkedIn</a>
+        <a href="mailto:manasmadupalli@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 Madupalli Sai Manas. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="to-top" id="toTop">↑</div>
+
+<div class="modal-overlay" id="certModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">×</button>
+    <div class="cert-mini-badge">AI ×<br>PROMPT</div>
+    <h3 class="font-display">One Million Prompters</h3>
+    <div class="modal-sub font-mono">Certificate of Completion — Madupalli Sai Manas</div>
+    <p>Awarded for completing the One Million Prompters initiative, launched by His Highness Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum, Crown Prince of Dubai — building prompt-engineering capability aligned with the Dubai Universal Blueprint for Artificial Intelligence.</p>
+    <a href="#" class="btn btn-solid">Download Certificate</a>
+  </div>
+</div>
+
+<script>
+/* LOADER */
+const loader=document.getElementById('loader');
+gsap.to('#loaderName',{opacity:1,duration:.5,delay:.1});
+gsap.to('#loaderTags',{opacity:1,duration:.5,delay:.4});
+document.body.style.overflow='hidden';
+window.addEventListener('load',()=>{
+  setTimeout(()=>{ loader.classList.add('hide'); document.body.style.overflow=''; },1300);
+});
+setTimeout(()=>{ document.body.style.overflow=''; },1500);
+
+/* CURSOR */
+const cursor=document.getElementById('cursor'), cursorDot=document.getElementById('cursorDot'), cursorLabel=document.getElementById('cursorLabel');
+window.addEventListener('mousemove',e=>{
+  cursor.style.left=e.clientX+'px'; cursor.style.top=e.clientY+'px';
+  cursorDot.style.left=e.clientX+'px'; cursorDot.style.top=e.clientY+'px';
+});
+function bindCursor(selector,label){
+  document.querySelectorAll(selector).forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.classList.add('grow'); if(label)cursorLabel.textContent=label;});
+    el.addEventListener('mouseleave',()=>{cursor.classList.remove('grow'); cursorLabel.textContent='';});
+  });
+}
+bindCursor('a,button,.dna-node,.cap-row,.lead-item');
+bindCursor('#viewCertBtn,.modal-box','OPEN');
+bindCursor('a[target="_blank"]','CONNECT');
+
+/* PROGRESS + NAV */
+const progressBar=document.getElementById('progressBar'), navEl=document.getElementById('nav'), toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  progressBar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  navEl.classList.toggle('scrolled',h.scrollTop>40);
+  toTop.classList.toggle('show',h.scrollTop>600);
+});
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* MOBILE MENU */
+const mobileToggle=document.getElementById('mobileToggle'), mobileMenu=document.getElementById('mobileMenu');
+mobileToggle.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.remove('open')));
+
+/* HERO CANVAS: LOGISTICS NETWORK */
+const canvas=document.getElementById('hero-canvas'), ctx=canvas.getContext('2d');
+let W,H,nodes=[],particles=[];
+const LABELS=['SUPPLY CHAIN','LOGISTICS','PROCUREMENT','AI','RISK'];
+function resize(){ W=canvas.width=canvas.offsetWidth*devicePixelRatio; H=canvas.height=canvas.offsetHeight*devicePixelRatio; }
+function initNodes(){
+  nodes=[]; const count=window.innerWidth<700?8:14;
+  for(let i=0;i<count;i++){
+    nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*0.14,vy:(Math.random()-.5)*0.14,label:i<LABELS.length?LABELS[i]:null,r:1.6+Math.random()*1.3});
+  }
+}
+function initParticles(){
+  particles=[];
+  for(let i=0;i<30;i++){ particles.push({t:Math.random(),a:Math.floor(Math.random()*nodes.length),b:Math.floor(Math.random()*nodes.length),speed:0.0015+Math.random()*0.002}); }
+}
+resize(); initNodes(); initParticles();
+window.addEventListener('resize',()=>{resize();initNodes();initParticles();});
+function drawFrame(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='rgba(34,211,238,0.10)'; ctx.lineWidth=1;
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){
+    const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y, d=Math.sqrt(dx*dx+dy*dy);
+    if(d<W*0.22){ ctx.globalAlpha=1-(d/(W*0.22)); ctx.beginPath(); ctx.moveTo(nodes[i].x,nodes[i].y); ctx.lineTo(nodes[j].x,nodes[j].y); ctx.stroke(); }
+  }
+  ctx.globalAlpha=1;
+  nodes.forEach(n=>{
+    n.x+=n.vx; n.y+=n.vy;
+    if(n.x<0||n.x>W)n.vx*=-1; if(n.y<0||n.y>H)n.vy*=-1;
+    ctx.beginPath(); ctx.arc(n.x,n.y,n.r*devicePixelRatio,0,Math.PI*2);
+    ctx.fillStyle=n.label?'#22D3EE':'rgba(245,247,250,0.5)'; ctx.fill();
+    if(n.label){ ctx.font=`${11*devicePixelRatio}px JetBrains Mono, monospace`; ctx.fillStyle='rgba(34,211,238,0.75)'; ctx.fillText(n.label,n.x+10*devicePixelRatio,n.y+4*devicePixelRatio); }
+  });
+  particles.forEach(p=>{
+    p.t+=p.speed;
+    if(p.t>1){p.t=0;p.a=Math.floor(Math.random()*nodes.length);p.b=Math.floor(Math.random()*nodes.length);}
+    const A=nodes[p.a],B=nodes[p.b]; if(!A||!B)return;
+    const x=A.x+(B.x-A.x)*p.t, y=A.y+(B.y-A.y)*p.t;
+    ctx.beginPath(); ctx.arc(x,y,1.6*devicePixelRatio,0,Math.PI*2); ctx.fillStyle='#E8B458'; ctx.fill();
+  });
+  requestAnimationFrame(drawFrame);
+}
+drawFrame();
+
+/* GSAP */
+gsap.registerPlugin(ScrollTrigger);
+gsap.to('.hero h1 .line span',{y:'0%',duration:1.1,stagger:0.1,ease:'power4.out',delay:0.3});
+gsap.fromTo('.hero-name,.hero-tag',{opacity:0,y:16},{opacity:1,y:0,duration:.8,stagger:0.1,delay:0.1,ease:'power2.out'});
+gsap.fromTo('.hero-sub-line,.hero .desc,.hero-ctas,.hero-meta',{opacity:0,y:20},{opacity:1,y:0,duration:1,stagger:0.15,delay:0.9,ease:'power2.out'});
+document.querySelectorAll('.reveal').forEach(el=>{
+  gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%'}});
+});
+gsap.utils.toArray('.section-head, .eyebrow').forEach(el=>{
+  gsap.fromTo(el,{opacity:0,y:24},{opacity:1,y:0,duration:.9,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+});
+
+/* DNA NODES */
+const dnaData=[
+ {l:'SUPPLY CHAIN',d:'MBA specialisation — end-to-end supply chain and logistics management.'},
+ {l:'LOGISTICS',d:'Focus area within my MBA specialisation and target career direction.'},
+ {l:'PROCUREMENT',d:'Supplier evaluation, commercial awareness and contract understanding.'},
+ {l:'OPERATIONS',d:'Process and administrative efficiency built through legal case operations.'},
+ {l:'AI',d:'Prompt engineering and generative AI capability from the One Million Prompters initiative.'},
+ {l:'CONTRACTS',d:'Drafting and vetting consultancy, employment, franchise and sale agreements.'},
+ {l:'COMPLIANCE',d:'Detailed documentation, privilege logs and corporate compliance workflows.'},
+ {l:'RISK',d:'Case deposition analysis and operational risk management at QuisLex.'}
+];
+const dnaBox=document.getElementById('dnaBox');
+dnaData.forEach((n,i)=>{
+  const el=document.createElement('div');
+  el.className='dna-node'; el.textContent=n.l; el.title=n.d;
+  const angle=(i/dnaData.length)*2*Math.PI, rx=42, ry=38;
+  el.style.top=`calc(50% + ${Math.sin(angle)*ry}% - 14px)`;
+  el.style.left=`calc(50% + ${Math.cos(angle)*rx}% - 60px)`;
+  dnaBox.appendChild(el);
+  gsap.to(el,{y:'+=10',duration:2+Math.random(),yoyo:true,repeat:-1,ease:'sine.inOut',delay:Math.random()});
+});
+
+/* ABOUT FLOW */
+function buildFlow(container,steps){
+  steps.forEach((s,i)=>{
+    const step=document.createElement('div'); step.className='flow-step'+(i===0?' on':'');
+    step.innerHTML=`<div class="flow-circle">${s}</div><div class="flow-label">${s}</div>`;
+    container.appendChild(step);
+    if(i<steps.length-1){ const conn=document.createElement('div'); conn.className='flow-connector'; container.appendChild(conn); }
+  });
+  ScrollTrigger.batch(container.querySelectorAll('.flow-step'),{start:'top 80%',
+    onEnter:batch=>batch.forEach((el,i)=>gsap.to(el.querySelector('.flow-circle'),{delay:i*0.15,duration:.5,onStart:()=>el.classList.add('on')}))});
+}
+buildFlow(document.getElementById('flowTrack'),['LAW','BUSINESS','MBA','SUPPLY CHAIN','AI']);
+
+/* INTERNSHIP JOURNEY — ROUTE + DETAIL */
+const journey=[
+ {year:'2022',loc:'Bangalore, India',co:'Samarthanam',role:'Corporate Social Responsibility Intern',dates:'Apr 2022 – May 2022',type:'intern',
+  items:['Conducted data research on the CSR policies of prominent firms.','Assessed compliance metrics.','Generated operational benchmarks.'],
+  keyAreas:['CSR Research','Compliance','Data Analysis','Operational Benchmarking'],
+  built:'Research + Compliance + Benchmarking'},
+ {year:'2023',loc:'Vijayawada, India',co:'Indus Law Firm',role:'Legal Intern',dates:'May 2023 – Jun 2023',type:'intern',
+  items:['Conducted administrative case filings.','Assisted in preparing structural drafts of formal replies for consumer court disputes.'],
+  keyAreas:['Case Filing','Legal Documentation','Consumer Court','Legal Research'],
+  built:'Documentation + Case Administration'},
+ {year:'2024',loc:'Delhi, India',co:'Quartz Legal Associates',role:'Legal Intern',dates:'Apr 2024 – May 2024',type:'intern',
+  items:['Drafted agreements for sale.','Drafted release deeds.','Prepared title search and due-diligence reports.','Drafted offer letters.','Drafted employment contracts.','Drafted General Powers of Attorney.','Assisted with property registration processes before the sub-registrar office.'],
+  keyAreas:['Contract Drafting','Due Diligence','Title Search','Property Documentation','Employment Contracts','Regulatory Processes'],
+  built:'Contracts + Due Diligence + Property Documentation'},
+ {year:'2024',loc:'Hyderabad, India',co:'Indus Law Firm',role:'Legal Intern',dates:'Sep 2024 – Oct 2024',type:'intern',
+  items:['Drafted and vetted consultancy agreements.','Drafted and vetted employment agreements.','Drafted and vetted franchise agreements.','Developed and organized case indexes.','Supported consumer court hearing administration.'],
+  keyAreas:['Contract Drafting','Contract Review','Compliance','Case Management','Documentation'],
+  built:'Contracts + Compliance + Case Management'},
+ {year:'2025',loc:'Hyderabad, India',co:'QuisLex Legal Services',role:'Legal Analyst — Document Review',dates:'Jul 2025 – Oct 2025',type:'pro',
+  items:['First and second-level review of complex corporate legal documents.','Used Relativity for document review and maintaining data integrity.','Performed redactions involving sensitive and privileged information.','Managed privilege logs to track compliance and mitigate legal liabilities.','Analysed case depositions to identify operational data relevant to organizational risk management.'],
+  keyAreas:['Document Review','Relativity','Data Integrity','Redaction','Privilege Management','Compliance','Risk Management'],
+  built:'Document Review + Data Integrity + Risk + Compliance'},
+ {year:'2026+',loc:'Dubai, UAE',co:'Brookstone Institute of Global Studies',role:'MBA — Global Management',dates:'Expected June 2027',type:'edu',
+  items:['Specialisation: Supply Chain & Logistics Management.','Building toward a career direction in supply chain, logistics, procurement and operations.'],
+  keyAreas:['Supply Chain','Logistics','Global Management'],
+  built:'Supply Chain, Logistics & Global Management'}
+];
+const journeyRoute=document.getElementById('journeyRoute'), journeyDetail=document.getElementById('journeyDetail');
+function renderJourneyDetail(i){
+  journeyRoute.querySelectorAll('.journey-stop').forEach((s,idx)=>s.classList.toggle('active',idx===i));
+  const j=journey[i];
+  const badgeClass = j.type==='pro' ? 'jd-badge amber' : 'jd-badge';
+  const badgeText = j.type==='pro' ? 'Professional Experience — Not An Internship' : (j.type==='edu' ? 'Current Education' : 'Internship Experience');
+  const panelClass = j.type==='pro' ? 'journey-detail pro' : (j.type==='edu' ? 'journey-detail dna' : 'journey-detail');
+  journeyDetail.className = panelClass;
+  journeyDetail.innerHTML = `
+    <div class="${badgeClass}">${badgeText}</div>
+    <div class="jd-top">
+      <div><h3 class="font-display">${j.co}</h3><div class="jd-role">${j.role}</div></div>
+      <div class="jd-meta">${j.loc}<br>${j.dates}</div>
+    </div>
+    <div class="jd-section-label">Responsibilities</div>
+    <ul class="jd-resp">${j.items.map((x,k)=>`<li style="animation-delay:${k*0.06}s">${x}</li>`).join('')}</ul>
+    <div class="jd-section-label">Key Areas</div>
+    <div class="tag-cloud">${j.keyAreas.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <div class="jd-built"><b>What This Experience Developed</b>${j.built}</div>
+  `;
+}
+journey.forEach((j,i)=>{
+  const stop=document.createElement('div');
+  stop.className='journey-stop'+(j.type==='pro'?' pro':'')+(i===journey.length-2?' active':'');
+  stop.innerHTML=`<div class="journey-marker"></div><div class="journey-year">${j.year}</div><div class="journey-loc">${j.loc}</div><div class="journey-co">${j.co}</div><div class="journey-role-mini">${j.role}</div>${j.type==='pro'?'<div class="journey-badge-mini">Professional</div>':''}`;
+  stop.addEventListener('click',()=>renderJourneyDetail(i));
+  journeyRoute.appendChild(stop);
+});
+renderJourneyDetail(journey.length-2);
+bindCursor('.journey-stop','VIEW');
+
+/* CAPABILITIES */
+const caps=[
+ {n:'01',name:'Supply Chain',tags:['Supply Chain Management','Process Optimization','MBA Specialisation Focus']},
+ {n:'02',name:'Logistics',tags:['Logistics','Supplier / Stakeholder Management','Compliance']},
+ {n:'03',name:'Procurement',tags:['Procurement','Vendor Agreement Review','Cost & Risk Awareness']},
+ {n:'04',name:'Operations',tags:['Operational Risk Management','Process Optimization','Administrative Efficiency']},
+ {n:'05',name:'Contracts',tags:['Contract Drafting & Vetting','Corporate & Commercial Agreements','Sale & Employment Agreements']},
+ {n:'06',name:'Compliance',tags:['Corporate Compliance','Privilege Log Management','Regulatory Documentation']},
+ {n:'07',name:'Risk',tags:['Due Diligence & Risk Assessment','Case Deposition Analysis','Operational Risk Data']},
+ {n:'08',name:'Due Diligence',tags:['Title Search Reports','Due-Diligence Reports','Regulatory Process']},
+ {n:'09',name:'Stakeholder Mgmt',tags:['Client Counselling','Supplier Relations','Cross-functional Coordination']},
+ {n:'10',name:'Document Mgmt',tags:['Relativity','Redactions','Document & Records Management']},
+ {n:'11',name:'AI / Prompt Engineering',tags:['Prompt Engineering','Generative AI','AI-assisted Business Workflows']},
+ {n:'12',name:'MS Office',tags:['Microsoft Word','Microsoft Excel','Microsoft PowerPoint']}
+];
+const capList=document.getElementById('capList'), capPanel=document.getElementById('capPanel');
+function renderCap(i){
+  capList.querySelectorAll('.cap-row').forEach((r,idx)=>r.classList.toggle('active',idx===i));
+  const c=caps[i];
+  capPanel.innerHTML=`<div class="cap-panel-title font-display">${c.name}</div><div class="tag-cloud">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;
+}
+caps.forEach((c,i)=>{
+  const row=document.createElement('div');
+  row.className='cap-row'+(i===0?' active':'');
+  row.innerHTML=`<span class="cap-num font-mono">${c.n}</span><span class="cap-name">${c.name}</span>`;
+  row.addEventListener('click',()=>renderCap(i));
+  capList.appendChild(row);
+});
+renderCap(0);
+
+/* CERT MODAL */
+const certModal=document.getElementById('certModal');
+document.getElementById('viewCertBtn').addEventListener('click',()=>certModal.classList.add('open'));
+document.getElementById('modalClose').addEventListener('click',()=>certModal.classList.remove('open'));
+certModal.addEventListener('click',e=>{if(e.target===certModal)certModal.classList.remove('open');});
+
+/* LEADERSHIP */
+const leadership=[
+ {i:'CR',cls:'',t:'Class Representative',org:'IFIM Law School',d:'Served as a Class Representative at IFIM Law School.',tags:['Leadership','Communication','Coordination','Representation']},
+ {i:'SC',cls:'',t:'Sports Committee Co-Convenor',org:'IFIM Law School',d:'Served as Co-Convenor of the Sports Committee at IFIM Law School.',tags:['Team Coordination','Leadership','Event Support','Collaboration']},
+ {i:'TL',cls:'kfc',t:'Team Lead — Operational Activities',org:'KFC',d:'Appointed Team Lead for operational activities at KFC.',tags:['Operations','Team Leadership','Coordination','Execution']},
+ {i:'BB',cls:'',t:'Inter-Collegiate Basketball',org:'KSLU · 2022',d:'Represented the institution in the KSLU Inter-Collegiate Basketball Tournaments (2022).',tags:['Teamwork','Discipline','Competition','Collaboration']},
+ {i:'MC',cls:'',t:'Moot Court Speaker',org:'National & Annual Ranking Competitions · 2020, 2022',d:'Competed as a Speaker in multiple National and Annual Ranking Moot Court Competitions (2020, 2022).',tags:['Public Speaking','Legal Research','Argumentation','Presentation']},
+ {i:'BL',cls:'',t:'Analytical Blog Writer',org:'Personal Blog',d:'Published analytical articles on a dedicated personal blog.',tags:['Writing','Analysis','Research','Communication']}
+];
+const leadGrid=document.getElementById('leadGrid'), leadDetail=document.getElementById('leadDetail');
+function renderLeadDetail(i){
+  leadGrid.querySelectorAll('.lead-item').forEach((el,idx)=>el.classList.toggle('active',idx===i));
+  const l=leadership[i];
+  leadDetail.className='lead-detail'+(l.cls==='kfc'?' kfc':'');
+  leadDetail.innerHTML=`${l.cls==='kfc'?'<div class="jd-badge amber">Practical operational leadership</div>':''}<div class="ld-title font-display">${l.t}</div><div class="ld-org">${l.org}</div><p>${l.d}</p><div class="tag-cloud">${l.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`;
+}
+leadership.forEach((l,i)=>{
+  const el=document.createElement('div'); el.className='lead-item'+(l.cls?' '+l.cls:'');
+  el.innerHTML=`<div class="lead-icon font-mono">${l.i}</div><h4>${l.t}</h4><p>${l.org}</p><span class="lead-cta font-mono">View Details →</span>`;
+  el.addEventListener('click',()=>renderLeadDetail(i));
+  leadGrid.appendChild(el);
+});
+renderLeadDetail(2);
+
+const langs=[['English','Fluent'],['Hindi','Fluent'],['Telugu','Native'],['Kannada','Conversational']];
+const langRow=document.getElementById('langRow');
+langs.forEach(l=>{
+  const el=document.createElement('div'); el.className='lang-item';
+  el.innerHTML=`<b>${l[0]}</b>${l[1]}`;
+  langRow.appendChild(el);
+});
+
+/* ACTIVE NAV */
+gsap.utils.toArray('section[id]').forEach(sec=>{
+  ScrollTrigger.create({trigger:sec,start:'top 50%',end:'bottom 50%',
+    onEnter:()=>setActiveLink(sec.id), onEnterBack:()=>setActiveLink(sec.id)});
+});
+function setActiveLink(id){
+  document.querySelectorAll('.nav-links a').forEach(a=>{ a.style.color=a.getAttribute('href')==='#'+id?'var(--cyan)':''; });
+}
+</script>
+</body>
+</html>
